@@ -1,0 +1,203 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sofía Villalba – Mis XV Años</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: radial-gradient(circle at center, #4b0082, #2e004f 70%);
+    color: #ffd700;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Great Vibes', cursive;
+    color: #ffd700;
+    text-align: center;
+  }
+
+  .inicio {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, rgba(75,0,130,0.95), rgba(46,0,79,1)),
+                url('https://i.imgur.com/0b7rH1v.png') center/contain no-repeat;
+    background-blend-mode: overlay;
+  }
+
+  .inicio h1 {
+    font-size: 3em;
+    text-shadow: 0 0 15px #ffd700;
+  }
+
+  .btn {
+    background-color: #ffd700;
+    color: #4b0082;
+    border: none;
+    padding: 12px 28px;
+    font-weight: 600;
+    font-size: 1em;
+    border-radius: 30px;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn:hover {
+    background-color: #ffea70;
+    transform: scale(1.05);
+  }
+
+  .contenido {
+    text-align: center;
+    padding: 40px 20px;
+    display: none;
+  }
+
+  .frase {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.8em;
+    margin: 20px 0;
+  }
+
+  .info {
+    margin: 20px auto;
+    max-width: 400px;
+    background: rgba(255,215,0,0.1);
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(255,215,0,0.3);
+  }
+
+  .contador {
+    font-size: 1.3em;
+    margin-top: 10px;
+  }
+
+  .whatsapp {
+    background-color: #ffd700;
+    color: #4b0082;
+    padding: 10px 20px;
+    display: inline-block;
+    border-radius: 25px;
+    margin-top: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+  }
+  .whatsapp:hover {
+    background-color: #ffea70;
+  }
+
+  /* Faroles animados */
+  .farol {
+    position: absolute;
+    width: 20px;
+    height: 30px;
+    background: radial-gradient(ellipse at center, #ffd700, rgba(255,215,0,0));
+    border-radius: 50%;
+    animation: flotar 10s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes flotar {
+    0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  footer {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+  }
+</style>
+</head>
+<body>
+
+<!-- Faroles -->
+<div id="faroles"></div>
+
+<!-- Pantalla de inicio -->
+<section class="inicio" id="inicio">
+  <h1>Sofía Villalba<br>Mis XV Años</h1>
+  <button class="btn" onclick="entrarInvitacion()">Entrar a la invitación</button>
+</section>
+
+<!-- Contenido principal -->
+<section class="contenido" id="contenido">
+  <h2>Dejo mi torre para vivir mi sueño</h2>
+  <div class="frase">✨</div>
+
+  <div class="info">
+    <h3>Detalles del evento</h3>
+    <p><strong>Fecha:</strong> 13 de diciembre de 2025</p>
+    <p><strong>Hora:</strong> 21:00 hs</p>
+    <p><strong>Lugar:</strong> Salón La Realeza Eventos</p>
+    <p><a href="https://maps.app.goo.gl/a8K3GsqrPfRJqEHLA" target="_blank" class="whatsapp">📍 Ver ubicación</a></p>
+    <div class="contador" id="contador"></div>
+  </div>
+
+  <a href="https://wa.me/595982634400?text=Hola,%20confirmo%20mi%20asistencia%20al%20XV%20de%20Sofía%20💫" target="_blank" class="whatsapp">💬 Confirmar asistencia</a>
+</section>
+
+<!-- Animación final -->
+<footer>
+  <div id="finalFaroles"></div>
+</footer>
+
+<script>
+  // Entrar a invitación
+  function entrarInvitacion() {
+    document.getElementById('inicio').style.display = 'none';
+    document.getElementById('contenido').style.display = 'block';
+  }
+
+  // Contador de días
+  const evento = new Date("December 13, 2025 21:00:00").getTime();
+  const contadorEl = document.getElementById("contador");
+
+  const intervalo = setInterval(() => {
+    const ahora = new Date().getTime();
+    const diferencia = evento - ahora;
+    const dias = Math.ceil(diferencia / (1000 * 60 * 60 * 24));
+    contadorEl.innerHTML = `⏳ Faltan <strong>${dias}</strong> días para mi gran noche ✨`;
+    if (diferencia < 0) {
+      clearInterval(intervalo);
+      contadorEl.innerHTML = "🌟 ¡Hoy es mi gran noche! 🌟";
+    }
+  }, 1000 * 60 * 60);
+
+  // Generar faroles animados
+  const farolesContainer = document.getElementById("faroles");
+  const finalFaroles = document.getElementById("finalFaroles");
+
+  for (let i = 0; i < 25; i++) {
+    const f = document.createElement("div");
+    f.className = "farol";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.animationDuration = 8 + Math.random() * 8 + "s";
+    f.style.animationDelay = Math.random() * 10 + "s";
+    farolesContainer.appendChild(f);
+  }
+
+  // Faroles del final
+  for (let i = 0; i < 20; i++) {
+    const f = document.createElement("div");
+    f.className = "farol";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.animationDuration = 10 + Math.random() * 10 + "s";
+    f.style.animationDelay = Math.random() * 10 + "s";
+    finalFaroles.appendChild(f);
+  }
+</script>
+
+</body>
+</html>
